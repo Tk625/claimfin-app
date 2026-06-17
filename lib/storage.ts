@@ -238,17 +238,10 @@ export async function uploadFileToSupabase(
     console.log('[Supabase Upload] File uploaded successfully:', uploadData);
 
     // Get public URL for the uploaded file
-    const { data: urlData, error: urlError } = supabase.storage
+    const { data: urlData } = supabase.storage
       .from('documents')
       .getPublicUrl(filePath);
 
-    if (urlError) {
-      console.error('[Supabase Upload] Public URL generation ERROR:', {
-        code: urlError.code,
-        message: urlError.message,
-        details: urlError.details,
-      });
-    }
 
     const fileUrl = urlData?.publicUrl;
     console.log('[Supabase Upload] Generated public URL:', fileUrl);
